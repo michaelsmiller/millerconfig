@@ -16,3 +16,6 @@
   last = log -1 HEAD
   filter-repo = !git-filter-repo
   gud = !echo "I am Melania, Blade of Miquella, and I have never known defeat."
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/

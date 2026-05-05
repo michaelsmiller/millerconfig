@@ -17,7 +17,8 @@ Plugin 'junegunn/fzf'                   " fzf
 " Syntax Highlighting
 Plugin 'othree/html5.vim'               " HTML
 Plugin 'pangloss/vim-javascript'        " Javascript
-Plugin 'evanleck/vim-svelte'            " Svelte
+" Plugin 'evanleck/vim-svelte'            " Svelte
+Plugin 'leafOfTree/vim-svelte-plugin'   " Svelte
 Plugin 'vim-python/python-syntax'       " Python
 Plugin 'vim-scripts/indentpython.vim'   " fix auto-indent after multiline function signature
 Plugin 'cespare/vim-toml'               " toml
@@ -147,8 +148,10 @@ let g:jedi#popup_on_dot = 0 " no popups when you type a .
 let g:jedi#show_call_signatures = "2" " call signatures out of the way
 let g:jedi#usages_command = "" " default is <leader>n which I use
 
+" Svelte
+" let g:vim_svelte_plugin_load_full_syntax = 1
+let g:vim_svelte_plugin_use_typescript = 1
 
-syntax enable  " syntax highlighting
 " Commands for odd filetypes
 augroup type_setting
   autocmd!
@@ -175,7 +178,11 @@ augroup type_setting
   autocmd BufNewFile,BufRead go.mod  set syntax=gomod   " go.mod files
   autocmd BufNewFile,BufRead talosconfig  set syntax=yaml   " Talos client config
   autocmd BufNewFile,BufRead alembic.ini  set syntax=toml   " Alembic config
+  autocmd BufNewFile,BufRead docker-compose.yml  set syntax=yaml
+  autocmd BufNewFile,BufRead Dockerfile  set syntax=dockerfile ft=dockerfile
 augroup END
+
+syntax enable
 
 " For overriding defaults in vim-commentary plugin
 augroup comment_strings
