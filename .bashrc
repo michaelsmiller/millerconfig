@@ -165,6 +165,9 @@ export NAS_BACKUP_PATH="/home/${NAS_USER}/dev_backups"
 alias push-server="rsync -azP --delete --exclude=${RSYNC_EXCLUDED_LIST} ${HOME}/apalis ${NAS_LOCAL_ADDRESS}:${NAS_BACKUP_PATH}"
 alias pull-server="rsync -azP --delete --exclude=${RSYNC_EXCLUDED_LIST} ${NAS_LOCAL_ADDRESS}:${NAS_BACKUP_PATH}/apalis ${HOME}"
 
+# APP BUILD
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+
 # DOCKER
 # DOCKER_RUNNING=$(ps aux | grep dockerd | grep -v grep)
 # if [ -z "$DOCKER_RUNNING" ]; then
@@ -200,13 +203,6 @@ export APALIS_PROD_DB_STRING="apalis:${APALIS_PRODUCTION_PASSWORD}@${APALIS_PROD
 
 # The place for Apalis
 export APALIS_AWS_CODE="261669878997"
-export APALIS_MAILSERVER_HOSTNAME="ec2-54-68-29-58.us-west-2.compute.amazonaws.com"
-export MAIL_KEY="${HOME}/apalis/aws/apalis-mailserver-key.pem"
-alias ssh-mailserver="ssh -i ${MAIL_KEY} ubuntu@${APALIS_MAILSERVER_HOSTNAME}"
-scp-mailserver () {
-  scp -i ${MAIL_KEY} $@ ubuntu@${APALIS_MAILSERVER_HOSTNAME}:/home/ubuntu
-}
-
 alias manage="pdm manage"
 
 # python in general
@@ -254,7 +250,7 @@ unset __conda_setup
 eval "$(fzf --bash)"
 export FZF_CTRL_T_OPTS="
 --bind 'enter:become(vim {} > /dev/tty)'
---walker-skip .git,__pycache__
+--walker-skip .git,__pycache__,.venv
 "
 
 # What is this even for?????
