@@ -10,7 +10,7 @@
     ./hardware-configuration.nix # generated
     # inputs.nixos-hardware.nixosModules.framework-16-7040-amd # TODO: pull out
     inputs.disko.nixosModules.disko ./disko-config.nix # disk configuration
-    inputs.home-manager.nixosModules.home-manager
+    inputs.nixcord.nixosModules.nixcord
   ];
 
   system.stateVersion = "26.05"; # default values, we override these in this file
@@ -138,7 +138,6 @@
   environment.systemPackages = with pkgs; [
     lf # directory search thing in terminal
     wget # required for a ton of shit
-    home-manager
 
     #### Laptop stuff
     # touchegg
@@ -226,17 +225,104 @@
     isNormalUser = true;
     description = "Michael Miller";
     extraGroups = [ "networkmanager" "wheel" "dialout" "video" "audio" ];
+    packages = with pkgs; [
+      # terminal utilities
+      fzf
+      unzip
+      zip
+      xclip
+      git
+      htop
+      tmux
+      tree
+      foot
+      claude-code
+
+      # programs
+      inkscape
+      brave
+      spotify
+      libreoffice # word, powerpoint
+    ];
   };
 
-  home-manager = {
-    # extraSpecialArgs = { inherit inputs pkgs-unfree ; };
-    extraSpecialArgs = { inherit inputs pkgs ; };
-    users = {
-      michael = import ./home.nix;
+  # Discord
+  programs.nixcord = {
+    enable = true;
+    user = "michael"; # whose home directory the config gets written to
+
+    discord = {
+      # one of these two:
+      vencord.enable = true;
+      # equicord.enable = true;
     };
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
-    backupFileExtension = "backup";
+
+    vesktop.enable = true;
+  };
+
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+    ];
+
+    package = pkgs.obs-studio.override {
+      cudaSupport = true;
+    };
+  };
+
+  programs.firefox = {
+    enable = true;
+    package = pkgs.wrapFirefox inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin.unwrapped { };
+
+    policies = {
+      # Keys must be the extension's real ID (see about:support)
+      ExtensionSettings = {
+        "*".installation_mode = "blocked"; # blocks addons except for those here
+        "uBlock0@raymondhill.net" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+          installation_mode = "force_installed";
+        };
+        # ImprovedTube
+        "{3c6bf0cc-3ae2-42fb-9993-0d33104fdcaf}" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/youtube-addon/latest.xpi";
+          installation_mode = "force_installed";
+        };
+        # LeechBlock NG
+        "leechblockng@proginosko.com" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/leechblock-ng/latest.xpi";
+          installation_mode = "force_installed";
+          # TODO: Add youtube config here
+        };
+        # Multi-Account Containers
+        "@testpilot-containers" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/multi-account-containers/latest.xpi";
+          installation_mode = "force_installed";
+        };
+      };
+      AppAutoUpdate = false;
+      DisablePocket = true;
+      FirefoxHome = {
+        Pocket = false;
+        Snippets = false;
+      };
+      UserMessaging = {
+        ExtensionRecommendations = false;
+        SkipOnboarding = true;
+      };
+    };
+
+    # about:config values, applied on every startup but still changeable within a session
+    preferencesStatus = "user";
+    preferences = {
+      "gfx.color_management.native_srgb" = true;
+
+      # nightly-only
+      "sidebar.revamp" = true; # Not sure what this means
+      "sidebar.verticalTabs" = true; # sidebar tabs instead of horizontal
+      "sidebar.main.tools" = "syncedtabs"; # just have a button for synced tabs
+    };
   };
 }
