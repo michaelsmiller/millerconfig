@@ -67,15 +67,36 @@
     AllowHybridSleep = "no";
   };
 
+  # Pin the monitor's resolution and refresh rate at every login. KDE otherwise keeps the
+  # mode in ~/.config/kwinoutputconfig.json and can fall back to the monitor's preferred 60Hz.
+  # 120Hz is an exact multiple of a 60fps OBS stream. Mode names come from `kscreen-doctor -o`.
+  systemd.user.services.fix-display-mode = {
+    description = "Pin monitor resolution and refresh rate";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "plasma-kwin_wayland.service" ];
+    path = [ pkgs.kdePackages.libkscreen pkgs.jq ];
+    script = ''
+      # Whichever output the (single) monitor is plugged into, e.g. DP-1 or HDMI-A-1
+      out=$(kscreen-doctor -j | jq -er '[.outputs[] | select(.connected and .enabled)][0].name')
+      kscreen-doctor "output.$out.mode.3840x2160@120"
+      # Fixed refresh rate instead of variable; delete this line to let KDE decide
+      kscreen-doctor "output.$out.vrrpolicy.never" || true
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      # KWin may not be answering yet right at login
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    startLimitBurst = 5;
+    startLimitIntervalSec = 60;
+  };
+
 
 
   services.xserver = {
     enable = true;
-
-    ##### X11 / Gnome
-    # desktopManager.gnome.enable = true;
-    # displayManager.gdm.enable = true;
-    # displayManager.gdm.wayland = false; # turn off Wayland
 
     xkb = {
       # keyboard layout
@@ -83,9 +104,6 @@
       variant = "";
     };
     videoDrivers = ["nvidia"]; # not sure if this is necessary
-    # extraConfig = ''
-    # xrandr --output HDMI-A-1 --mode "3840x2160" --rate 119.86
-    # '';
   };
 
 
