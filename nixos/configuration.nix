@@ -58,6 +58,15 @@
   };
   boot.kernelParams = [ "module_blacklist=amdgpu" ]; # If there are black screen issues, maybe this will fix it
 
+  # No hibernation: the NVIDIA GPU firmware crashes on every resume from it, see
+  # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1117
+  # KDE falls back to plain suspend. Remove this once a driver update fixes it.
+  systemd.sleep.settings.Sleep = {
+    AllowHibernation = "no";
+    AllowSuspendThenHibernate = "no";
+    AllowHybridSleep = "no";
+  };
+
 
 
   services.xserver = {
@@ -295,11 +304,6 @@
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/leechblock-ng/latest.xpi";
           installation_mode = "force_installed";
           # TODO: Add youtube config here
-        };
-        # Multi-Account Containers
-        "@testpilot-containers" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/multi-account-containers/latest.xpi";
-          installation_mode = "force_installed";
         };
       };
       AppAutoUpdate = false;
