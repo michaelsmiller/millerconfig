@@ -143,10 +143,55 @@ augroup PythonVenv
 augroup END
 
 " Jedi
-let g:jedi#completions_enabled = 0 " no auto-completions
 let g:jedi#popup_on_dot = 0 " no popups when you type a .
-let g:jedi#show_call_signatures = "2" " call signatures out of the way
+let g:jedi#completions_enabled = 1
+let g:jedi#completions_command = "<C-P>"
+" inoremap <C-Space> <C-x><C-o>
+let g:jedi#show_call_signatures = "1" " call signatures in a popup
 let g:jedi#usages_command = "" " default is <leader>n which I use
+
+let g:jedi#documentation_command = "K"
+nnoremap I :q<CR>
+
+inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+" set completeopt=menuone,noinsert,noselect,popup
+set completeopt=menuone,noinsert,noselect,preview
+set previewheight=5
+augroup PreviewBelow
+  autocmd!
+  autocmd BufWinEnter * if &previewwindow | wincmd J | endif
+augroup END
+" set completepopup=align:menu,border:off,highlight:Pmenu
+
+" START
+" Use the project's mypy (respects mypy.ini / pyproject.toml automatically).
+" Setting use_global=0 makes ALE prefer a venv-local mypy if present.
+" let g:ale_python_mypy_use_global  = 0
+" let g:ale_python_mypy_auto_pipenv = 0
+" let g:ale_python_mypy_auto_poetry = 0
+" " If you use pdm and want ALE to invoke mypy through it:
+" " let g:ale_python_mypy_executable = 'pdm'
+" " let g:ale_python_mypy_options    = 'run mypy'
+
+" " Red underlines (squigglies)
+" let g:ale_set_highlights = 1
+" highlight ALEError   cterm=undercurl gui=undercurl guisp=Red
+" highlight ALEWarning cterm=undercurl gui=undercurl guisp=Yellow
+
+" " Show the error for the line under the cursor
+" let g:ale_echo_cursor       = 1                       " in the command line
+" let g:ale_echo_msg_format    = '[%linter%] %s [%severity%]'
+" let g:ale_cursor_detail      = 0                      " set 1 to auto-open preview
+" let g:ale_floating_preview   = 1                      " floating window (vim 8.2+/nvim)
+" let g:ale_hover_to_floating_preview = 1
+
+" " Manual key to pop the full message
+" nmap <silent> <leader>e <Plug>(ale_detail)
+" nmap <silent> ]e <Plug>(ale_next_wrap)
+" nmap <silent> [e <Plug>(ale_previous_wrap)
+
+" END
 
 " Svelte
 " let g:vim_svelte_plugin_load_full_syntax = 1
@@ -361,7 +406,7 @@ function! CloseParens(opening)
   let l:ending = get(g:ParenMatch, a:opening, '0')
   return printf("%s%s\<Left>", a:opening, l:ending)
 endfunction
-inoremap <expr> <C-P> CloseParens('(')
+" inoremap <expr> <C-P> CloseParens('(')
 inoremap <expr> <C-G> CloseParens('"')
 
 " Very important mappings right here

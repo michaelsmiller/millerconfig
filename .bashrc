@@ -16,6 +16,8 @@ shopt -s checkwinsize
 # We like color
 TERM="xterm-256color"
 color_prompt=yes
+# For minicom
+LANG="en_US.UTF-8"
 
 # PS1 settings using 256 colors instead of default ANSI colors
 # available from \e[#;#m color codes
@@ -203,7 +205,10 @@ export APALIS_PROD_DB_STRING="apalis:${APALIS_PRODUCTION_PASSWORD}@${APALIS_PROD
 
 # The place for Apalis
 export APALIS_AWS_CODE="261669878997"
-alias manage="pdm manage"
+alias manage="uv run manage.py"
+
+# Custom flutter install
+export PATH="$HOME/software/flutter-3.47.4/bin:$PATH"
 
 # python in general
 # F401 = unused import
@@ -217,6 +222,19 @@ elif [[ -f "${HOME}/.bashrc.linux" ]]; then
   export OS="LINUX"
   source "${HOME}/.bashrc.linux"
 fi
+
+# claudex — Claude Code harness driving GPT-5.6 Sol via CLIProxyAPI
+alias claudex='ANTHROPIC_BASE_URL=http://127.0.0.1:8317 \
+ANTHROPIC_AUTH_TOKEN=eeae6e63ee90a4ee7d0c40519cee76691d0e7e82e23c1db8 \
+ANTHROPIC_DEFAULT_HAIKU_MODEL=gpt-5.6-luna \
+ANTHROPIC_DEFAULT_SONNET_MODEL=gpt-5.6-terra \
+ANTHROPIC_DEFAULT_OPUS_MODEL=gpt-5.6-sol \
+ANTHROPIC_DEFAULT_FABLE_MODEL=gpt-5.6-sol \
+CLAUDE_CODE_MAX_CONTEXT_TOKENS=250000 \
+CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1 \
+CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3 \
+ENABLE_TOOL_SEARCH=true \
+claude --model gpt-5.6-sol'
 
 
 # >>> conda initialize >>>
@@ -253,5 +271,10 @@ export FZF_CTRL_T_OPTS="
 --walker-skip .git,__pycache__,.venv
 "
 
+alias graphify="${ANACONDA_DIR}/envs/graphifyy/bin/graphify"
+
 # What is this even for?????
 # . "$HOME/.local/bin/env"
+
+export ANDROID_HOME="${HOME}/Library/Android/sdk"
+# export PATH=""
