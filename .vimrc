@@ -443,23 +443,7 @@ vnoremap <C-C> ""y:call system("clip-inline", @")<CR>
 " Relative numbers
 nnoremap <C-N> :set number! <CR> :set relativenumber! <CR>
 set number
-set relativenumber
-
-" Incredibly useful function that writes a header guard in TeraChem format.
-" The variable is FILENAME_H_
-function! WriteHeaderGuard()
-  let filename = expand('%:t') " Gets filename
-  let filename = substitute(filename, '\.', '_', 'g') " replace dots
-  let filename = substitute(filename, '\(\w\)', '\u\1', 'g') " Uppercase
-  let filename = printf("%s_", filename) " Add trailing underscore
-  let guard_start = printf("#ifndef %s\<CR>#define %s\<CR>\<CR>", filename, filename)
-
-  let pos = getpos('.')
-  execute "normal! ggO\<Esc>v0xi" . guard_start
-  execute "normal! Go\<CR>#endif"
-  call setpos('.', pos)
-endfunction
-command! Guard call WriteHeaderGuard()
+" set relativenumber
 
 
 " Goes from file.cpp -> file.h and from file.h -> file.cpp
@@ -469,12 +453,12 @@ function! EnterOtherFile()
   " will assume other file exists
   let other_ext = "h"
   if l:ext == "h"
-    let other_ext = "cpp"
+    let other_ext = "c"
   endif
   let filename = printf("%s.%s", basename, other_ext)
   execute "normal! :e " . filename . "\<CR>"
 endfunction
-" nnoremap <leader>h :call EnterOtherFile()<CR>
+nnoremap <leader>h :call EnterOtherFile()<CR>
 
 " Closes the current buffer without closing the others
 command! Q bd

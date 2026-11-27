@@ -1,6 +1,9 @@
-{ config, pkgs, pkgs-unfree, inputs, ... }:
+# { config, lib, pkgs, pkgs-unfree, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
+  imports = [ inputs.nixcord.homeModules.nixcord ];
+
   programs.home-manager = {
     enable = true;
   };
@@ -19,20 +22,31 @@
       pkgs.git
       pkgs.htop
       pkgs.tmux
+      pkgs.tree
+      pkgs.foot
 
+      # programs
       pkgs.inkscape
-
-      pkgs.vesktop
       pkgs.brave
-      pkgs-unfree.spotify
-
-      # school
-      pkgs-unfree.stm32cubemx # starting projects
-      pkgs.stlink-gui # flashing/probing without debugging
-      pkgs.openocd # debugging
-      pkgs.libreoffice # pptx
-      pkgs.kicad
+      pkgs.spotify
+      pkgs.libreoffice # word, powerpoint
   ];
+
+  programs.nixcord = {
+    enable = true;
+
+    discord = {
+      # one of these two:
+      vencord.enable = true;
+      # equicord.enable = true;
+    };
+
+    vesktop.enable = true;
+  };
+
+  # programs.foot.enable = true;
+
+  programs.claude-code.enable = true;
 
   programs.obs-studio = {
     enable = true;
@@ -49,7 +63,8 @@
 
   programs.firefox = {
     enable = true;
-    package = pkgs-unfree.wrapFirefox inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin.unwrapped {
+    # package = pkgs-unfree.wrapFirefox inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin.unwrapped {
+    package = pkgs.wrapFirefox inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin.unwrapped {
       extraPolicies = {
         ExtensionSettings = {
           "*".installation_mode = "blocked"; # blocks addons except for those here
@@ -66,6 +81,10 @@
             installation_mode = "force_installed";
             # TODO: Add youtube config here
           };
+          "multiAccountContainers" = {
+            install_url = "https://addons.mozilla.org/firefox/downloads/file/4867303/multi_account_containers-8.3.8.xpi";
+            installation_mode = "force_installed";
+          };
         };
         AppAutoUpdate = false;
         DisablePocket = true;
@@ -79,6 +98,7 @@
         };
       };
     };
+  
 
     profiles = {
       default = {

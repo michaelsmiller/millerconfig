@@ -2,7 +2,8 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, pkgs-unfree, inputs, ... }:
+# { config, pkgs, pkgs-unfree, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -14,6 +15,7 @@
 
   system.stateVersion = "26.05"; # default values, we override these in this file
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; # needed for flakes
+  nixpkgs.config.allowUnfree = true;
 
   # services.fwupd.enable = true; # Recommended for updating Linux firmware (required for Framework)
 
@@ -46,7 +48,8 @@
   # Nvidia
   hardware.graphics.enable = true;
   hardware.nvidia = {
-    package = pkgs-unfree.linuxPackages.nvidiaPackages.stable;
+    # package = pkgs-unfree.linuxPackages.nvidiaPackages.stable;
+    package = pkgs.linuxPackages.nvidiaPackages.stable;
 
     modesetting.enable = true; # need kernel modesetting
     powerManagement.enable = true; # Saves VRAM to /tmp when sleeping
@@ -169,12 +172,14 @@
 
   # Steam
   programs.steam = {
-    package = pkgs-unfree.steam;
+    # package = pkgs-unfree.steam;
+    package = pkgs.steam;
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
   };
+
 
   # vim
   programs.vim = {
@@ -215,14 +220,6 @@
     };
   };
 
-  # system.autoUpgrade = {
-  #   enable = true;
-  #   flake = inputs.self.outPath;
-  #   flags = [ "--update-input" "nixpkgs" ];
-  #   dates = "04:00";
-  #   allowReboot = false;
-  # };
-
 
   # User settings and packages
   users.users.michael = {
@@ -232,12 +229,14 @@
   };
 
   home-manager = {
-    extraSpecialArgs = { inherit inputs pkgs-unfree ; };
+    # extraSpecialArgs = { inherit inputs pkgs-unfree ; };
+    extraSpecialArgs = { inherit inputs pkgs ; };
     users = {
       michael = import ./home.nix;
     };
     useGlobalPkgs = true;
     useUserPackages = true;
     sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
+    backupFileExtension = "backup";
   };
 }
