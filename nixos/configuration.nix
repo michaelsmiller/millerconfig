@@ -285,6 +285,21 @@
     };
 
     vesktop.enable = true;
+
+    # Stream quality: lifts the SDP bitrate cap and starts streams at 2500kbps
+    # instead of 300kbps. On by default upstream, but nixcord writes it as
+    # disabled unless enabled here.
+    config.plugins.webScreenShareFixes.enable = true;
+
+    # Alternative to try if streams still go soft: Equibop + EquibopStreamFixes,
+    # which pins the max bitrate (~10Mbps at 1080p30) regardless of how small
+    # viewers' tiles are. To switch, comment out `vesktop.enable` above and
+    # uncomment the two lines below (webScreenShareFixes applies to both).
+    # Notes: Equibop/Equicord compile locally (not in cache.nixos.org), it uses
+    # a fresh ~/.config/equibop (log in again), and 1080/30 must be picked once
+    # in the Go Live picker or the plugin falls back to 720p30.
+    # equibop.enable = true;
+    # equibopConfig.plugins.equibopStreamFixes.enable = true;
   };
 
   programs.obs-studio = {

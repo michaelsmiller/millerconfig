@@ -20,7 +20,7 @@ rebuild-nixos () {
   echo "Updating channels"
   sudo nix-channel --update
   echo "Rebuilding"
-  sudo nixos-rebuild switch --flake "${HOME}/millerconfig/nixos#genghis" --upgrade
+  sudo nixos-rebuild switch --flake "${HOME}/millerconfig/nixos#genghis"
 }
 
 collect-garbage () {
