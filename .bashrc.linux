@@ -17,8 +17,8 @@ alias jai="jai-linux -x64"
 rebuild-nixos () {
   echo "Updating flake"
   nix flake update
-  echo "Updating channels"
-  sudo nix-channel --update
+  # echo "Updating channels"
+  # sudo nix-channel --update
   echo "Rebuilding"
   sudo nixos-rebuild switch --flake "${HOME}/millerconfig/nixos#genghis"
 }

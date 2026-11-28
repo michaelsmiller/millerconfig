@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795799537,
-        "narHash": "sha256-hMJ2G/puUcrG8CpPsfioC6Xv6yf4ITPoURIklRyA0kc=",
+        "lastModified": 1795888577,
+        "narHash": "sha256-cJ9Olw/V/+6Y7Vhu8pfxW564HY4a4tyjEJvnyUvwmas=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "dfa42d6ff9970df460bce175ad5855bf89a0148a",
+        "rev": "da6389622a2aab8104eee7d0c63d8cdfc8e051e9",
         "type": "github"
       },
       "original": {
@@ -151,11 +151,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795786858,
-        "narHash": "sha256-R46UOm6Rk5+8tLkc2mRzqm4o3/6fw2fukMh0NUG51Os=",
+        "lastModified": 1795871442,
+        "narHash": "sha256-tspVdmT/izudzrs10n3abbWiU1SUSEwV6v7Ud9UxcE0=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "1a78753f3f2c343d22125dcfae22e401261b4949",
+        "rev": "d2b066a75f8ecc11a9701ce7221157613464395b",
         "type": "github"
       },
       "original": {
@@ -238,11 +238,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
         "type": "github"
       },
       "original": {

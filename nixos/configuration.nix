@@ -15,6 +15,7 @@
 
   system.stateVersion = "26.05"; # default values, we override these in this file
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; # needed for flakes
+  nix.channel.enable = false; # channels are unused with flakes; <nixpkgs> still resolves to the flake's nixpkgs
   nixpkgs.config.allowUnfree = true;
 
   # services.fwupd.enable = true; # Recommended for updating Linux firmware (required for Framework)
@@ -69,7 +70,7 @@
 
   # Pin the monitor's resolution and refresh rate at every login. KDE otherwise keeps the
   # mode in ~/.config/kwinoutputconfig.json and can fall back to the monitor's preferred 60Hz.
-  # 120Hz is an exact multiple of a 60fps OBS stream. Mode names come from `kscreen-doctor -o`.
+  # Mode names come from `kscreen-doctor -o`.
   systemd.user.services.fix-display-mode = {
     description = "Pin monitor resolution and refresh rate";
     wantedBy = [ "graphical-session.target" ];
@@ -79,7 +80,9 @@
     script = ''
       # Whichever output the (single) monitor is plugged into, e.g. DP-1 or HDMI-A-1
       out=$(kscreen-doctor -j | jq -er '[.outputs[] | select(.connected and .enabled)][0].name')
-      kscreen-doctor "output.$out.mode.3840x2160@120"
+      # 120 fps lead to too much power draw in some games, just gonna cap it for now.
+      # kscreen-doctor "output.$out.mode.3840x2160@120"
+      kscreen-doctor "output.$out.mode.3840x2160@60"
       # Fixed refresh rate instead of variable; delete this line to let KDE decide
       kscreen-doctor "output.$out.vrrpolicy.never" || true
     '';
@@ -194,6 +197,17 @@
     protonup-qt # installing custom proton versions
 
     v4l-utils
+
+    # OBS launcher override: starts OBS through kde-inhibit, so the system doesn't
+    # sleep, turn the screen off or lock for as long as OBS is open. Same desktop
+    # file as the stock one with only Exec changed; hiPrio makes it win over the
+    # copy shipped in the obs-studio package.
+    (lib.hiPrio (runCommand "obs-studio-inhibit-launcher" { } ''
+      install -Dm644 ${config.programs.obs-studio.package}/share/applications/com.obsproject.Studio.desktop \
+        -t $out/share/applications
+      substituteInPlace $out/share/applications/com.obsproject.Studio.desktop \
+        --replace-fail "Exec=obs" "Exec=${kdePackages.kde-cli-tools}/bin/kde-inhibit --power --screenSaver obs"
+    ''))
   ];
 
   # Steam
